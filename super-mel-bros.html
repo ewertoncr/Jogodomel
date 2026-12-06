@@ -478,8 +478,24 @@ function draw(){
  decor(cam);if(water)waterFG(cam);
  S.forEach(s=>{
   if(s.x+s.w<cam-10||s.x>cam+W+10||s.t=='m')return;
-  if(s.t=='g'){g.fillStyle=T.gr[1];g.fillRect(s.x,s.y,s.w,s.h);g.fillStyle=T.gr[0];g.fillRect(s.x,s.y,s.w,9);g.fillStyle=T.gr[2];g.fillRect(s.x,s.y+9,s.w,2)}
-  else{g.fillStyle=T.br[0];g.fillRect(s.x,s.y,s.w,s.h);g.strokeStyle=T.br[1];g.lineWidth=2;g.strokeRect(s.x+1,s.y+1,s.w-2,s.h-2);for(let x=s.x+20;x<s.x+s.w-8;x+=20){g.beginPath();g.moveTo(x,s.y+2);g.lineTo(x,s.y+s.h-2);g.stroke()}}
+  if(s.t=='g'){
+   const ground=g.createLinearGradient(0,s.y,0,s.y+s.h);ground.addColorStop(0,T.gr[1]);ground.addColorStop(.12,T.gr[0]);ground.addColorStop(1,T.gr[2]);
+   g.fillStyle=ground;g.fillRect(s.x,s.y,s.w,s.h);
+   g.fillStyle=T.gr[0];g.fillRect(s.x,s.y,s.w,7);
+   g.fillStyle='rgba(255,255,255,.24)';g.fillRect(s.x,s.y,s.w,2);
+   g.fillStyle='rgba(45,35,25,.16)';g.fillRect(s.x,s.y+9,s.w,4);
+   for(let tx=s.x+14;tx<s.x+s.w-8;tx+=31){const wave=Math.sin(tx*.17+frame*.025)*2;g.strokeStyle=T.gr[2];g.lineWidth=1.5;g.beginPath();g.moveTo(tx,s.y+5);g.lineTo(tx+wave,s.y-2);g.moveTo(tx+4,s.y+5);g.lineTo(tx+5+wave,s.y-1);g.stroke()}
+   for(let rx=s.x+18;rx<s.x+s.w-12;rx+=67){g.fillStyle='rgba(255,255,255,.13)';g.fillRect(rx,s.y+20,18,2);g.fillRect(rx+8,s.y+30,9,2)}
+  }else{
+   const block=g.createLinearGradient(s.x,s.y,s.x,s.y+s.h);block.addColorStop(0,T.br[0]);block.addColorStop(1,T.br[1]);
+   g.fillStyle='rgba(0,0,0,.22)';g.fillRect(s.x+4,s.y+5,s.w,s.h);
+   g.fillStyle=block;g.fillRect(s.x,s.y,s.w,s.h);
+   g.fillStyle='rgba(255,255,255,.32)';g.fillRect(s.x+2,s.y+2,s.w-4,3);
+   g.fillStyle='rgba(255,255,255,.13)';g.fillRect(s.x+2,s.y+5,3,s.h-7);
+   g.strokeStyle=T.br[1];g.lineWidth=2;g.strokeRect(s.x+1,s.y+1,s.w-2,s.h-2);
+   for(let x=s.x+20;x<s.x+s.w-8;x+=20){g.strokeStyle='rgba(70,35,20,.25)';g.lineWidth=1;g.beginPath();g.moveTo(x,s.y+5);g.lineTo(x,s.y+s.h-4);g.stroke()}
+   if(s.w>55){g.fillStyle='rgba(255,255,255,.2)';g.fillRect(s.x+10,s.y+8,Math.min(18,s.w-20),2)}
+  }
  });
  if(T.dec=='tree'||T.dec=='pine'){
   g.save();g.lineWidth=2;g.strokeStyle=T.gr[2];
@@ -561,7 +577,7 @@ function drawEwerton(ev){
  g.fillStyle='rgba(0,0,0,.24)';g.beginPath();g.ellipse(0,2,27,6,0,0,7);g.fill();
  if(ewertonArt.complete&&ewertonArt.naturalWidth){
   g.imageSmoothingEnabled=false;
-  g.drawImage(ewertonArt,-34,-151+bob,68,151);
+  g.drawImage(ewertonArt,-40,-128+bob,80,128);
  }else{
   g.fillStyle='#17233f';g.fillRect(-13,-70,26,70);g.fillStyle='#d5a078';g.beginPath();g.arc(0,-86,13,0,7);g.fill();g.fillStyle='#302018';g.beginPath();g.arc(0,-91,14,Math.PI,0);g.fill();g.fillRect(-11,-84,22,12);
  }
